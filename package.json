@@ -1,0 +1,13 @@
+{
+  "name": "claude-certification-lab",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Hands-on study project for Claude Certified Architect - Foundations exam",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {},
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
