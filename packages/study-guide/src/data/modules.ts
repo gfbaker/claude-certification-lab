@@ -1,0 +1,687 @@
+export interface StudyItem {
+  id: string;
+  text: string;
+  type: 'theory' | 'practice' | 'exam';
+}
+
+export interface Section {
+  id: string;
+  title: string;
+  taskStatement: string;
+  items: StudyItem[];
+  keyInsight?: string;
+}
+
+export interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  relatedSection: string;
+}
+
+export interface Module {
+  id: string;
+  number: number;
+  title: string;
+  domain: string;
+  weight: number;
+  color: string;
+  icon: string;
+  sections: Section[];
+  quiz: QuizQuestion[];
+}
+
+export const modules: Module[] = [
+  {
+    id: 'mod1',
+    number: 1,
+    title: 'Claude Code Configuration & Workflows',
+    domain: 'Domain 3',
+    weight: 20,
+    color: '#6366f1',
+    icon: '\u2699\uFE0F',
+    sections: [
+      {
+        id: 'm1s1',
+        title: 'CLAUDE.md: jerarquia, scoping y organizacion modular',
+        taskStatement: 'Task Statement 3.1',
+        keyInsight: 'CLAUDE.md tiene 3 niveles: user-level (~/.claude/CLAUDE.md, NO se comparte), project-level (.claude/CLAUDE.md), y directory-level. Usa @import para modularizar y .claude/rules/ como alternativa al monolitico.',
+        items: [
+          { id: 'm1s1t1', text: 'Jerarquia user-level (~/.claude/CLAUDE.md), project-level (.claude/CLAUDE.md), directory-level', type: 'theory' },
+          { id: 'm1s1t2', text: 'User-level NO se comparte via version control', type: 'theory' },
+          { id: 'm1s1t3', text: '@import syntax para modularizar', type: 'theory' },
+          { id: 'm1s1t4', text: '.claude/rules/ como alternativa a CLAUDE.md monolitico', type: 'theory' },
+          { id: 'm1s1t5', text: 'Configurar el CLAUDE.md del proyecto', type: 'practice' },
+          { id: 'm1s1t6', text: 'Crear .claude/rules/ con archivos por tema', type: 'practice' },
+          { id: 'm1s1t7', text: 'Usar /memory para verificar que archivos se cargan', type: 'practice' },
+          { id: 'm1s1t8', text: 'Pregunta de examen: Q6 (path-specific rules vs subdirectory CLAUDE.md)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm1s2',
+        title: 'Custom slash commands y skills',
+        taskStatement: 'Task Statement 3.2',
+        keyInsight: 'Commands en .claude/commands/ son project-scoped (version control). Skills en .claude/skills/ con SKILL.md usan frontmatter (context: fork, allowed-tools). Skills son on-demand, CLAUDE.md es always-loaded.',
+        items: [
+          { id: 'm1s2t1', text: '.claude/commands/ (project-scoped, version control) vs ~/.claude/commands/ (personal)', type: 'theory' },
+          { id: 'm1s2t2', text: '.claude/skills/ con SKILL.md — frontmatter: context: fork, allowed-tools, argument-hint', type: 'theory' },
+          { id: 'm1s2t3', text: 'context: fork para aislar output verbose del main conversation', type: 'theory' },
+          { id: 'm1s2t4', text: 'Skills (on-demand) vs CLAUDE.md (always-loaded)', type: 'theory' },
+          { id: 'm1s2t5', text: 'Crear command /study-status en .claude/commands/', type: 'practice' },
+          { id: 'm1s2t6', text: 'Crear command /quiz para generar preguntas de practica', type: 'practice' },
+          { id: 'm1s2t7', text: 'Crear skill con context: fork y allowed-tools', type: 'practice' },
+          { id: 'm1s2t8', text: 'Pregunta de examen: Q4 (donde crear un /review command)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm1s3',
+        title: 'Path-specific rules',
+        taskStatement: 'Task Statement 3.3',
+        keyInsight: 'Rules en .claude/rules/ con YAML frontmatter y glob patterns se cargan SOLO cuando editas archivos que matchean. Ventaja sobre directory-level CLAUDE.md para archivos dispersos (ej: tests en multiples carpetas).',
+        items: [
+          { id: 'm1s3t1', text: '.claude/rules/ con YAML frontmatter paths + glob patterns', type: 'theory' },
+          { id: 'm1s3t2', text: 'Se cargan SOLO cuando editas archivos que matchean', type: 'theory' },
+          { id: 'm1s3t3', text: 'Ventaja sobre directory-level CLAUDE.md para archivos dispersos (ej: tests)', type: 'theory' },
+          { id: 'm1s3t4', text: 'Crear rule para **/*.test.ts con convenciones de testing', type: 'practice' },
+          { id: 'm1s3t5', text: 'Crear rule para packages/mcp-server/**/* con convenciones MCP', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm1s4',
+        title: 'Plan mode vs direct execution',
+        taskStatement: 'Task Statement 3.4',
+        keyInsight: 'Plan mode para cambios grandes con multiples approaches y decisiones arquitecturales. Direct execution para cambios simples y bien definidos. Explore subagent para discovery verbose sin contaminar contexto.',
+        items: [
+          { id: 'm1s4t1', text: 'Plan mode para cambios grandes, multiples approaches, decisiones arquitecturales', type: 'theory' },
+          { id: 'm1s4t2', text: 'Direct execution para cambios simples, bien definidos', type: 'theory' },
+          { id: 'm1s4t3', text: 'Explore subagent para discovery verbose sin contaminar el contexto', type: 'theory' },
+          { id: 'm1s4t4', text: 'Usar plan mode para disenar el MCP server (Domain 2)', type: 'practice' },
+          { id: 'm1s4t5', text: 'Usar direct execution para un fix simple', type: 'practice' },
+          { id: 'm1s4t6', text: 'Pregunta de examen: Q5 (monolith to microservices — plan mode)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm1s5',
+        title: 'Iterative refinement',
+        taskStatement: 'Task Statement 3.5',
+        keyInsight: 'Input/output examples son mas efectivos que descripciones en prosa. Tests primero, luego iterar con failures. Interview pattern: Claude hace preguntas antes de implementar.',
+        items: [
+          { id: 'm1s5t1', text: 'Input/output examples > prose descriptions para comunicar transformaciones', type: 'theory' },
+          { id: 'm1s5t2', text: 'Test-driven iteration — tests primero, iterar con failures', type: 'theory' },
+          { id: 'm1s5t3', text: 'Interview pattern — Claude hace preguntas antes de implementar', type: 'theory' },
+          { id: 'm1s5t4', text: 'Issues interrelacionados en un mensaje vs issues independientes secuenciales', type: 'theory' },
+          { id: 'm1s5t5', text: 'Dar examples concretos de input/output para una transformacion', type: 'practice' },
+          { id: 'm1s5t6', text: 'Escribir tests antes de implementar un tool del MCP server', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm1s6',
+        title: 'CI/CD integration',
+        taskStatement: 'Task Statement 3.6',
+        keyInsight: '-p flag (--print) para modo no-interactivo en pipelines. --output-format json para output estructurado. Session context isolation: instancia generadora != instancia revisora.',
+        items: [
+          { id: 'm1s6t1', text: '-p flag (--print) para modo no-interactivo en pipelines', type: 'theory' },
+          { id: 'm1s6t2', text: '--output-format json + --json-schema para output estructurado en CI', type: 'theory' },
+          { id: 'm1s6t3', text: 'CLAUDE.md como contexto para CI (testing standards, review criteria)', type: 'theory' },
+          { id: 'm1s6t4', text: 'Session context isolation — instancia generadora != instancia revisora', type: 'theory' },
+          { id: 'm1s6t5', text: 'Incluir findings previos para evitar duplicados en re-reviews', type: 'theory' },
+          { id: 'm1s6t6', text: 'Simular un CI review command con -p flag', type: 'practice' },
+          { id: 'm1s6t7', text: 'Pregunta de examen: Q10 (pipeline hangs — usar -p flag)', type: 'exam' },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: 'q4',
+        question: 'Un equipo quiere que todos los desarrolladores tengan un comando /review disponible en Claude Code. Donde deberian crear el archivo del command?',
+        options: [
+          'A) .claude/commands/review.md en el repositorio del proyecto',
+          'B) ~/.claude/commands/review.md en cada maquina de desarrollador',
+          'C) En el system prompt del Claude API',
+          'D) Como un MCP tool en .mcp.json',
+        ],
+        correctIndex: 0,
+        explanation: 'Los custom commands en .claude/commands/ son project-scoped y se comparten via version control. ~/.claude/commands/ es personal y no se comparte. Para que todo el equipo tenga acceso, debe estar en el repo.',
+        relatedSection: 'm1s2',
+      },
+      {
+        id: 'q5',
+        question: 'Un arquitecto quiere migrar un monolito a microservicios usando Claude Code. El proyecto tiene multiples approaches posibles y requiere decisiones de diseño. Que modo deberia usar?',
+        options: [
+          'A) Plan mode — para explorar approaches y tomar decisiones arquitecturales antes de implementar',
+          'B) Direct execution — para moverse rapido e iterar',
+          'C) Batch mode con -p flag para procesar todo de una vez',
+          'D) Fork session para probar cada approach en paralelo',
+        ],
+        correctIndex: 0,
+        explanation: 'Plan mode es ideal para cambios grandes con multiples approaches y decisiones arquitecturales. Permite explorar antes de implementar. Direct execution es para cambios simples y bien definidos.',
+        relatedSection: 'm1s4',
+      },
+      {
+        id: 'q6',
+        question: 'Un proyecto tiene tests distribuidos en multiples carpetas (src/tests/, packages/*/tests/, e2e/). Quieres que Claude siga convenciones de testing al editar cualquier test. Cual es la mejor solucion?',
+        options: [
+          'A) .claude/rules/ con glob patterns como **/*.test.ts para matchear tests en cualquier carpeta',
+          'B) Crear un CLAUDE.md en cada carpeta de tests con las mismas instrucciones',
+          'C) Poner todas las convenciones en el CLAUDE.md principal del proyecto',
+          'D) Crear un skill que se active manualmente al escribir tests',
+        ],
+        correctIndex: 0,
+        explanation: '.claude/rules/ con glob patterns es la mejor opcion para archivos dispersos. Se cargan automaticamente cuando editas archivos que matchean el pattern, sin duplicar CLAUDE.md en cada carpeta.',
+        relatedSection: 'm1s3',
+      },
+      {
+        id: 'q10',
+        question: 'Un equipo integra Claude Code en su CI pipeline para code review automatico, pero el pipeline se cuelga esperando input interactivo. Cual es la solucion?',
+        options: [
+          'A) Usar el flag -p (--print) para modo no-interactivo',
+          'B) Agregar timeout al pipeline',
+          'C) Usar --output-format json sin el flag -p',
+          'D) Ejecutar Claude Code en un container Docker',
+        ],
+        correctIndex: 0,
+        explanation: 'El flag -p (--print) activa el modo no-interactivo, esencial para CI/CD pipelines. Sin este flag, Claude Code espera input interactivo del usuario, causando que el pipeline se cuelgue.',
+        relatedSection: 'm1s6',
+      },
+    ],
+  },
+  {
+    id: 'mod2',
+    number: 2,
+    title: 'Tool Design & MCP Integration',
+    domain: 'Domain 2',
+    weight: 18,
+    color: '#f59e0b',
+    icon: '\uD83D\uDD27',
+    sections: [
+      {
+        id: 'm2s1',
+        title: 'Disenar tool interfaces claras',
+        taskStatement: 'Task Statement 2.1',
+        keyInsight: 'Las tool descriptions son el mecanismo PRINCIPAL para tool selection. Descriptions minimales causan selection unreliable entre tools similares. Incluir: input formats, example queries, edge cases, boundaries.',
+        items: [
+          { id: 'm2s1t1', text: 'Tool descriptions = mecanismo principal para tool selection', type: 'theory' },
+          { id: 'm2s1t2', text: 'Descriptions minimales → selection unreliable entre tools similares', type: 'theory' },
+          { id: 'm2s1t3', text: 'Incluir input formats, example queries, edge cases, boundaries', type: 'theory' },
+          { id: 'm2s1t4', text: 'Tools ambiguos/overlapping causan misrouting', type: 'theory' },
+          { id: 'm2s1t5', text: 'System prompt wording afecta tool selection (keyword-sensitive)', type: 'theory' },
+          { id: 'm2s1t6', text: 'Disenar get_customer vs lookup_order con descriptions claras', type: 'practice' },
+          { id: 'm2s1t7', text: 'Renombrar/splitear tools para eliminar overlap', type: 'practice' },
+          { id: 'm2s1t8', text: 'Pregunta de examen: Q2 (minimal descriptions → expand descriptions)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm2s2',
+        title: 'Structured error responses para MCP tools',
+        taskStatement: 'Task Statement 2.2',
+        keyInsight: 'Usa isError flag en MCP para comunicar failures. Diferencia errores: transient, validation, business, permission. Errores uniformes impiden recovery. Incluir isRetryable para prevenir retries inutiles.',
+        items: [
+          { id: 'm2s2t1', text: 'isError flag en MCP para comunicar failures', type: 'theory' },
+          { id: 'm2s2t2', text: 'Tipos de error: transient, validation, business, permission', type: 'theory' },
+          { id: 'm2s2t3', text: 'Errores uniformes ("Operation failed") impiden recovery decisions', type: 'theory' },
+          { id: 'm2s2t4', text: 'Retryable vs non-retryable — metadata previene retries inutiles', type: 'theory' },
+          { id: 'm2s2t5', text: 'Implementar error responses con errorCategory, isRetryable, description', type: 'practice' },
+          { id: 'm2s2t6', text: 'Diferenciar access failure vs valid empty result', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm2s3',
+        title: 'Distribuir tools entre agents + tool_choice',
+        taskStatement: 'Task Statement 2.3',
+        keyInsight: 'Demasiadas tools (18 vs 4-5) degrada reliability. Agents con tools fuera de su especializacion tienden a mal-usarlas. tool_choice: "auto" (default), "any" (fuerza tool call), forced (tool especifico).',
+        items: [
+          { id: 'm2s3t1', text: 'Demasiadas tools (18 vs 4-5) degrada reliability', type: 'theory' },
+          { id: 'm2s3t2', text: 'Agents con tools fuera de su especializacion tienden a mal-usarlas', type: 'theory' },
+          { id: 'm2s3t3', text: 'Scoped tool access — solo tools relevantes al rol', type: 'theory' },
+          { id: 'm2s3t4', text: 'tool_choice: "auto" vs "any" vs forced {"type":"tool","name":"..."}', type: 'theory' },
+          { id: 'm2s3t5', text: 'Configurar tool_choice forced para primer paso obligatorio', type: 'practice' },
+          { id: 'm2s3t6', text: 'Usar tool_choice: "any" para garantizar tool call', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm2s4',
+        title: 'MCP servers en Claude Code y agent workflows',
+        taskStatement: 'Task Statement 2.4',
+        keyInsight: '.mcp.json es project-level (shared, version control). ~/.claude.json es user-level (personal). Soportan ${ENV_VAR} expansion. MCP resources son content catalogs que reducen exploratory tool calls.',
+        items: [
+          { id: 'm2s4t1', text: '.mcp.json (project-level, shared) vs ~/.claude.json (user-level, personal)', type: 'theory' },
+          { id: 'm2s4t2', text: 'Environment variable expansion (${GITHUB_TOKEN})', type: 'theory' },
+          { id: 'm2s4t3', text: 'Tools de todos los MCP servers disponibles simultaneamente', type: 'theory' },
+          { id: 'm2s4t4', text: 'MCP resources para content catalogs (reducir exploratory tool calls)', type: 'theory' },
+          { id: 'm2s4t5', text: 'Crear .mcp.json con el MCP server del proyecto', type: 'practice' },
+          { id: 'm2s4t6', text: 'Configurar env vars para credentials', type: 'practice' },
+          { id: 'm2s4t7', text: 'Exponer un MCP resource (ej: customer catalog)', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm2s5',
+        title: 'Built-in tools (Read, Write, Edit, Bash, Grep, Glob)',
+        taskStatement: 'Task Statement 2.5',
+        keyInsight: 'Grep = buscar CONTENIDO dentro de archivos. Glob = buscar ARCHIVOS por nombre/extension. Edit = targeted modifications (requiere unique text match, falla si no es unico). Incremental codebase understanding: Grep entry points → Read imports → trace.',
+        items: [
+          { id: 'm2s5t1', text: 'Grep = content search (patrones en contenido de archivos)', type: 'theory' },
+          { id: 'm2s5t2', text: 'Glob = file path pattern matching (buscar archivos por nombre/extension)', type: 'theory' },
+          { id: 'm2s5t3', text: 'Read/Write = full file ops; Edit = targeted modifications (unique text match)', type: 'theory' },
+          { id: 'm2s5t4', text: 'Edit falla con non-unique text → fallback Read + Write', type: 'theory' },
+          { id: 'm2s5t5', text: 'Incremental codebase understanding (Grep entry points → Read imports → trace)', type: 'theory' },
+          { id: 'm2s5t6', text: 'Ejercicio usando cada tool en su caso correcto', type: 'practice' },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: 'q2',
+        question: 'Un agente de customer support tiene 3 tools: get_customer, lookup_order, y check_inventory. Con descriptions minimales, el agente frecuentemente usa get_customer cuando deberia usar lookup_order. Cual es la mejor solucion?',
+        options: [
+          'A) Agregar logica de routing en el system prompt',
+          'B) Expandir las tool descriptions con input formats, example queries y boundaries claras',
+          'C) Reducir a 2 tools combinando get_customer y lookup_order',
+          'D) Usar tool_choice forced para cada paso',
+        ],
+        correctIndex: 1,
+        explanation: 'Las tool descriptions son el mecanismo principal de tool selection. Descriptions minimales causan misrouting entre tools similares. La solucion es expandir descriptions con input formats, example queries, edge cases y boundaries claras.',
+        relatedSection: 'm2s1',
+      },
+    ],
+  },
+  {
+    id: 'mod3',
+    number: 3,
+    title: 'Agentic Architecture & Orchestration',
+    domain: 'Domain 1',
+    weight: 27,
+    color: '#10b981',
+    icon: '\uD83E\uDDE0',
+    sections: [
+      {
+        id: 'm3s1',
+        title: 'Agentic loop para ejecucion autonoma',
+        taskStatement: 'Task Statement 1.1',
+        keyInsight: 'El loop: send request → check stop_reason → execute tool → return result → repeat. stop_reason "tool_use" = continuar, "end_turn" = terminar. Anti-patterns: parsear NL para terminar loop, iteration caps arbitrarios.',
+        items: [
+          { id: 'm3s1t1', text: 'Lifecycle: send request → check stop_reason → execute tool → return result → repeat', type: 'theory' },
+          { id: 'm3s1t2', text: 'stop_reason "tool_use" → continuar, "end_turn" → terminar', type: 'theory' },
+          { id: 'm3s1t3', text: 'Tool results se agregan al conversation history', type: 'theory' },
+          { id: 'm3s1t4', text: 'Model-driven decisions vs pre-configured sequences', type: 'theory' },
+          { id: 'm3s1t5', text: 'Anti-patterns: parsear NL para terminar loop, iteration caps arbitrarios', type: 'theory' },
+          { id: 'm3s1t6', text: 'Implementar agentic loop basico en packages/agent-core/', type: 'practice' },
+          { id: 'm3s1t7', text: 'Manejar stop_reason correctamente', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm3s2',
+        title: 'Multi-agent: coordinator-subagent',
+        taskStatement: 'Task Statement 1.2',
+        keyInsight: 'Hub-and-spoke: coordinator maneja TODA la comunicacion. Subagents tienen contexto aislado (NO heredan del coordinator). Riesgo: decomposicion demasiado narrow → coverage incompleta.',
+        items: [
+          { id: 'm3s2t1', text: 'Hub-and-spoke — coordinator maneja toda la comunicacion', type: 'theory' },
+          { id: 'm3s2t2', text: 'Subagents tienen contexto aislado (NO heredan del coordinator)', type: 'theory' },
+          { id: 'm3s2t3', text: 'Coordinator: task decomposition, delegation, result aggregation', type: 'theory' },
+          { id: 'm3s2t4', text: 'Riesgo de decomposicion demasiado narrow → coverage incompleta', type: 'theory' },
+          { id: 'm3s2t5', text: 'Disenar coordinator que selecciona subagents dinamicamente', type: 'practice' },
+          { id: 'm3s2t6', text: 'Implementar iterative refinement loop', type: 'practice' },
+          { id: 'm3s2t7', text: 'Pregunta de examen: Q7 (narrow decomposition → missing coverage)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm3s3',
+        title: 'Subagent invocation, context passing, spawning',
+        taskStatement: 'Task Statement 1.3',
+        keyInsight: 'Task tool para spawning. Contexto debe ser EXPLICITO en el prompt — NO hay herencia automatica. fork_session para branches paralelos. Spawning paralelo: multiples Task calls en una respuesta.',
+        items: [
+          { id: 'm3s3t1', text: 'Task tool para spawning; allowedTools debe incluir "Task"', type: 'theory' },
+          { id: 'm3s3t2', text: 'Contexto debe ser explicito en el prompt — NO herencia automatica', type: 'theory' },
+          { id: 'm3s3t3', text: 'AgentDefinition: descriptions, system prompts, tool restrictions', type: 'theory' },
+          { id: 'm3s3t4', text: 'fork_session para branches paralelos de exploracion', type: 'theory' },
+          { id: 'm3s3t5', text: 'Pasar findings completos en el prompt del subagent', type: 'practice' },
+          { id: 'm3s3t6', text: 'Structured data separando content de metadata (URLs, pages)', type: 'practice' },
+          { id: 'm3s3t7', text: 'Spawning paralelo — multiples Task calls en una respuesta', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm3s4',
+        title: 'Multi-step workflows con enforcement y handoff',
+        taskStatement: 'Task Statement 1.4',
+        keyInsight: 'Programmatic enforcement (hooks, prerequisite gates) > prompt-based guidance. Prompts solos tienen failure rate. Structured handoff: customer ID, root cause, refund, action.',
+        items: [
+          { id: 'm3s4t1', text: 'Programmatic enforcement (hooks, prerequisite gates) vs prompt-based guidance', type: 'theory' },
+          { id: 'm3s4t2', text: 'Compliance deterministica requerida → prompts solos tienen failure rate', type: 'theory' },
+          { id: 'm3s4t3', text: 'Structured handoff protocols (customer ID, root cause, refund, action)', type: 'theory' },
+          { id: 'm3s4t4', text: 'Implementar prerequisito que bloquea process_refund hasta get_customer', type: 'practice' },
+          { id: 'm3s4t5', text: 'Compilar handoff summary para escalation', type: 'practice' },
+          { id: 'm3s4t6', text: 'Pregunta de examen: Q1 (programmatic prerequisite para tool ordering)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm3s5',
+        title: 'Agent SDK hooks',
+        taskStatement: 'Task Statement 1.5',
+        keyInsight: 'PostToolUse hooks interceptan tool results para transformacion. Tool call interception intercepta outgoing calls para compliance. Hooks = deterministic guarantees vs prompts = probabilistic compliance.',
+        items: [
+          { id: 'm3s5t1', text: 'PostToolUse hooks — interceptar tool results para transformacion', type: 'theory' },
+          { id: 'm3s5t2', text: 'Tool call interception — interceptar outgoing calls para compliance', type: 'theory' },
+          { id: 'm3s5t3', text: 'Hooks = deterministic guarantees vs prompts = probabilistic compliance', type: 'theory' },
+          { id: 'm3s5t4', text: 'PostToolUse hook para normalizar formatos (timestamps, status codes)', type: 'practice' },
+          { id: 'm3s5t5', text: 'Hook que bloquea refunds > $500 y redirige a escalation', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm3s6',
+        title: 'Task decomposition',
+        taskStatement: 'Task Statement 1.6',
+        keyInsight: 'Prompt chaining = fixed sequential, ideal para reviews multi-aspecto predecibles. Dynamic adaptive = para investigaciones open-ended. Splitear code review en per-file analysis + cross-file integration pass.',
+        items: [
+          { id: 'm3s6t1', text: 'Prompt chaining (fixed sequential) vs dynamic adaptive decomposition', type: 'theory' },
+          { id: 'm3s6t2', text: 'Prompt chaining para reviews multi-aspecto predecibles', type: 'theory' },
+          { id: 'm3s6t3', text: 'Dynamic decomposition para investigaciones open-ended', type: 'theory' },
+          { id: 'm3s6t4', text: 'Splitear code review en per-file analysis + cross-file integration pass', type: 'practice' },
+          { id: 'm3s6t5', text: 'Pregunta de examen: Q12 (14 files review → split into focused passes)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm3s7',
+        title: 'Session state, resumption, forking',
+        taskStatement: 'Task Statement 1.7',
+        keyInsight: '--resume <session-name> para continuar conversaciones. fork_session para branches independientes. Informar al agent sobre cambios en archivos al resumir. Nueva sesion con summary > resumir con tool results stale.',
+        items: [
+          { id: 'm3s7t1', text: '--resume <session-name> para continuar conversaciones', type: 'theory' },
+          { id: 'm3s7t2', text: 'fork_session para branches independientes', type: 'theory' },
+          { id: 'm3s7t3', text: 'Informar al agent sobre cambios en archivos al resumir', type: 'theory' },
+          { id: 'm3s7t4', text: 'Nueva sesion con summary > resumir con tool results stale', type: 'theory' },
+          { id: 'm3s7t5', text: 'Usar --resume con session names', type: 'practice' },
+          { id: 'm3s7t6', text: 'Usar fork_session para comparar dos approaches', type: 'practice' },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: 'q1',
+        question: 'Un agente de customer support debe SIEMPRE buscar al cliente (get_customer) antes de procesar un refund (process_refund). Actualmente, el agente a veces salta directo al refund. Cual es la solucion mas confiable?',
+        options: [
+          'A) Implementar un prerequisite programatico (hook) que bloquee process_refund si get_customer no se ha llamado',
+          'B) Agregar "SIEMPRE buscar al cliente primero" al system prompt',
+          'C) Usar tool_choice forced para get_customer en el primer turno',
+          'D) Agregar un example en el system prompt mostrando el orden correcto',
+        ],
+        correctIndex: 0,
+        explanation: 'Los prompts solos tienen failure rate — no garantizan compliance deterministica. Un prerequisite programatico (hook) bloquea la accion y garantiza el orden. Hooks = deterministic guarantees vs prompts = probabilistic compliance.',
+        relatedSection: 'm3s4',
+      },
+      {
+        id: 'q7',
+        question: 'Un sistema multi-agent para research tiene un coordinator que descompone queries en sub-queries muy especificas. Los resultados frecuentemente tienen gaps de informacion y miss conexiones entre temas. Cual es la causa mas probable?',
+        options: [
+          'A) Los subagents no tienen suficientes tools',
+          'B) La decomposicion del coordinator es demasiado narrow, causando coverage incompleta',
+          'C) El coordinator necesita mas context window',
+          'D) Los subagents deberian compartir contexto entre si',
+        ],
+        correctIndex: 1,
+        explanation: 'Cuando el coordinator descompone demasiado narrow, pierde coverage. Los sub-queries muy especificos no capturan relaciones cross-topic. La solucion es ampliar la scope de la decomposicion o agregar un cross-cutting integration pass.',
+        relatedSection: 'm3s2',
+      },
+      {
+        id: 'q12',
+        question: 'Un code review debe analizar 14 archivos de un PR grande. Un solo pass analiza todo junto pero los findings son inconsistentes y superficiales. Cual es la mejor estrategia?',
+        options: [
+          'A) Splitear en per-file analysis passes + un cross-file integration pass',
+          'B) Aumentar el context window del modelo',
+          'C) Usar batch API para procesar los 14 archivos en paralelo',
+          'D) Reducir el scope del review a solo archivos criticos',
+        ],
+        correctIndex: 0,
+        explanation: 'Multi-pass review: primero per-file local analysis para findings detallados, luego un cross-file integration pass para detectar inconsistencias y patrones entre archivos. Esto es mas efectivo que un solo pass monolitico.',
+        relatedSection: 'm3s6',
+      },
+    ],
+  },
+  {
+    id: 'mod4',
+    number: 4,
+    title: 'Prompt Engineering & Structured Output',
+    domain: 'Domain 4',
+    weight: 20,
+    color: '#ec4899',
+    icon: '\uD83D\uDCDD',
+    sections: [
+      {
+        id: 'm4s1',
+        title: 'Prompts con criterios explicitos',
+        taskStatement: 'Task Statement 4.1',
+        keyInsight: '"Be conservative" NO mejora precision — criterios categoricos si. False positives altos destruyen confianza en TODAS las categorias. Definir severity criteria con code examples concretos.',
+        items: [
+          { id: 'm4s1t1', text: 'Criterios explicitos > instrucciones vagas', type: 'theory' },
+          { id: 'm4s1t2', text: '"Be conservative" NO mejora precision — criterios categoricos si', type: 'theory' },
+          { id: 'm4s1t3', text: 'False positives altos destruyen confianza en todas las categorias', type: 'theory' },
+          { id: 'm4s1t4', text: 'Escribir review criteria especifico (bugs/security: reportar, style: skip)', type: 'practice' },
+          { id: 'm4s1t5', text: 'Definir severity criteria con code examples concretos', type: 'practice' },
+          { id: 'm4s1t6', text: 'Pregunta de examen: Q3 (escalation calibration — few-shot examples)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm4s2',
+        title: 'Few-shot prompting',
+        taskStatement: 'Task Statement 4.2',
+        keyInsight: 'Few-shot = tecnica MAS efectiva para output consistente. Demostrar handling de casos ambiguos con razonamiento. Permite generalizacion a patrones nuevos y reduce hallucination en extraction tasks.',
+        items: [
+          { id: 'm4s2t1', text: 'Few-shot = tecnica mas efectiva para output consistente', type: 'theory' },
+          { id: 'm4s2t2', text: 'Demostrar handling de casos ambiguos con razonamiento', type: 'theory' },
+          { id: 'm4s2t3', text: 'Few-shot permite generalizacion a patrones nuevos', type: 'theory' },
+          { id: 'm4s2t4', text: 'Reduce hallucination en extraction tasks', type: 'theory' },
+          { id: 'm4s2t5', text: 'Crear 2-4 few-shot examples para tool selection ambiguo', type: 'practice' },
+          { id: 'm4s2t6', text: 'Few-shot examples para distinguir acceptable patterns vs genuine issues', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm4s3',
+        title: 'Structured output con tool_use y JSON schemas',
+        taskStatement: 'Task Statement 4.3',
+        keyInsight: 'tool_use con JSON schemas = approach mas confiable para structured output. Strict schemas eliminan syntax errors, NO semantic errors. Design: required vs optional, enums, nullable, "other" + detail.',
+        items: [
+          { id: 'm4s3t1', text: 'tool_use con JSON schemas = approach mas confiable para structured output', type: 'theory' },
+          { id: 'm4s3t2', text: 'tool_choice "auto" vs "any" vs forced — diferencias', type: 'theory' },
+          { id: 'm4s3t3', text: 'Strict schemas eliminan syntax errors, NO semantic errors', type: 'theory' },
+          { id: 'm4s3t4', text: 'Schema design: required vs optional, enums, nullable, "other" + detail', type: 'theory' },
+          { id: 'm4s3t5', text: 'Definir extraction tool con JSON schema completo', type: 'practice' },
+          { id: 'm4s3t6', text: 'Usar tool_choice "any" para garantizar structured output', type: 'practice' },
+          { id: 'm4s3t7', text: 'Campos nullable para info que puede no existir en el source', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm4s4',
+        title: 'Validation, retry y feedback loops',
+        taskStatement: 'Task Statement 4.4',
+        keyInsight: 'Retry-with-error-feedback: append validation errors al prompt. Retries inutiles cuando info no existe en el source (vs format errors). Self-correction: calculated_total vs stated_total, conflict_detected booleans.',
+        items: [
+          { id: 'm4s4t1', text: 'Retry-with-error-feedback — append validation errors al prompt', type: 'theory' },
+          { id: 'm4s4t2', text: 'Retries inutiles cuando info no existe en el source (vs format errors)', type: 'theory' },
+          { id: 'm4s4t3', text: 'Detected_pattern para analizar dismissal patterns', type: 'theory' },
+          { id: 'm4s4t4', text: 'Self-correction: calculated_total vs stated_total, conflict_detected booleans', type: 'theory' },
+          { id: 'm4s4t5', text: 'Implementar validation-retry loop con error feedback', type: 'practice' },
+          { id: 'm4s4t6', text: 'Distinguir cuando retry va a funcionar vs cuando no', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm4s5',
+        title: 'Batch processing',
+        taskStatement: 'Task Statement 4.5',
+        keyInsight: 'Message Batches API: 50% ahorro, hasta 24h, sin SLA de latencia. Apropiado para non-blocking (overnight reports). NO soporta multi-turn tool calling. custom_id para correlacionar request/response.',
+        items: [
+          { id: 'm4s5t1', text: 'Message Batches API — 50% ahorro, hasta 24h, sin SLA de latencia', type: 'theory' },
+          { id: 'm4s5t2', text: 'Apropiado para non-blocking (overnight reports) vs blocking (pre-merge)', type: 'theory' },
+          { id: 'm4s5t3', text: 'NO soporta multi-turn tool calling dentro de un request', type: 'theory' },
+          { id: 'm4s5t4', text: 'custom_id para correlacionar request/response pairs', type: 'theory' },
+          { id: 'm4s5t5', text: 'Disenar estrategia batch — calcular submission frequency para SLA', type: 'practice' },
+          { id: 'm4s5t6', text: 'Manejar failures por custom_id, resubmit con modificaciones', type: 'practice' },
+          { id: 'm4s5t7', text: 'Pregunta de examen: Q11 (batch para tech debt reports, real-time para pre-merge)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm4s6',
+        title: 'Multi-instance y multi-pass review',
+        taskStatement: 'Task Statement 4.6',
+        keyInsight: 'Self-review limitado — retiene reasoning context de generacion. Independent review instances (sin prior reasoning) son mas efectivas. Multi-pass: per-file local + cross-file integration.',
+        items: [
+          { id: 'm4s6t1', text: 'Self-review limitado — retiene reasoning context de generacion', type: 'theory' },
+          { id: 'm4s6t2', text: 'Independent review instances (sin prior reasoning) son mas efectivas', type: 'theory' },
+          { id: 'm4s6t3', text: 'Multi-pass: per-file local analysis + cross-file integration', type: 'theory' },
+          { id: 'm4s6t4', text: 'Usar segunda instancia de Claude para review sin contexto del generador', type: 'practice' },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: 'q3',
+        question: 'Un agente de customer support escala demasiados tickets a humanos. El system prompt dice "be conservative and escalate when unsure". Cual es la mejor forma de mejorar la calibracion?',
+        options: [
+          'A) Agregar few-shot examples mostrando cuando escalar y cuando NO escalar, con razonamiento explicito',
+          'B) Cambiar "be conservative" a "be aggressive"',
+          'C) Agregar un confidence score threshold numerico',
+          'D) Remover la opcion de escalation del agente',
+        ],
+        correctIndex: 0,
+        explanation: '"Be conservative" es vago y no mejora precision. Few-shot examples con razonamiento explicito son la tecnica MAS efectiva para calibrar decisions. Demuestran el handling de casos ambiguos.',
+        relatedSection: 'm4s1',
+      },
+      {
+        id: 'q11',
+        question: 'Una empresa quiere usar Claude para dos tareas: (1) reportes semanales de tech debt (no urgente), (2) code review pre-merge (bloqueante). Cual es la mejor estrategia?',
+        options: [
+          'A) Batch API para los reportes semanales (50% ahorro, async), real-time API para code reviews pre-merge',
+          'B) Real-time API para ambos para mantener consistencia',
+          'C) Batch API para ambos para ahorrar costos',
+          'D) Batch API para code reviews y real-time para reportes',
+        ],
+        correctIndex: 0,
+        explanation: 'Batch API (50% ahorro, hasta 24h, sin SLA de latencia) es ideal para non-blocking tasks como reportes semanales. Code reviews pre-merge son blocking y necesitan real-time API con baja latencia.',
+        relatedSection: 'm4s5',
+      },
+    ],
+  },
+  {
+    id: 'mod5',
+    number: 5,
+    title: 'Context Management & Reliability',
+    domain: 'Domain 5',
+    weight: 15,
+    color: '#8b5cf6',
+    icon: '\uD83D\uDCDA',
+    sections: [
+      {
+        id: 'm5s1',
+        title: 'Manejar contexto en interacciones largas',
+        taskStatement: 'Task Statement 5.1',
+        keyInsight: 'Progressive summarization pierde numeros, porcentajes, fechas. "Lost in the middle": modelo procesa bien inicio y fin, omite el medio. Tool results acumulan tokens desproporcionalmente.',
+        items: [
+          { id: 'm5s1t1', text: 'Progressive summarization pierde numeros, porcentajes, fechas', type: 'theory' },
+          { id: 'm5s1t2', text: '"Lost in the middle" — modelo procesa bien inicio y fin, omite el medio', type: 'theory' },
+          { id: 'm5s1t3', text: 'Tool results acumulan tokens desproporcionalmente', type: 'theory' },
+          { id: 'm5s1t4', text: 'Conversation history completo en cada API request para coherencia', type: 'theory' },
+          { id: 'm5s1t5', text: 'Extraer "case facts" block con datos transaccionales persistentes', type: 'practice' },
+          { id: 'm5s1t6', text: 'Trimear tool outputs a solo campos relevantes', type: 'practice' },
+          { id: 'm5s1t7', text: 'Colocar key findings al inicio + section headers', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm5s2',
+        title: 'Escalation y ambiguity resolution',
+        taskStatement: 'Task Statement 5.2',
+        keyInsight: 'Escalar inmediatamente si el customer lo pide explicitamente. Sentiment-based escalation y self-reported confidence son unreliable. Multiples customer matches → pedir mas identifiers, NO heuristics.',
+        items: [
+          { id: 'm5s2t1', text: 'Triggers: customer pide humano, policy gaps, unable to progress', type: 'theory' },
+          { id: 'm5s2t2', text: 'Escalar inmediatamente si customer lo pide explicitamente', type: 'theory' },
+          { id: 'm5s2t3', text: 'Sentiment-based escalation y self-reported confidence son unreliable', type: 'theory' },
+          { id: 'm5s2t4', text: 'Multiples customer matches → pedir mas identifiers, NO heuristics', type: 'theory' },
+          { id: 'm5s2t5', text: 'Agregar escalation criteria con few-shot al system prompt', type: 'practice' },
+          { id: 'm5s2t6', text: 'Manejar multiple customer matches pidiendo additional identifiers', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm5s3',
+        title: 'Error propagation en multi-agent systems',
+        taskStatement: 'Task Statement 5.3',
+        keyInsight: 'Structured error context: failure type, query, partial results, alternatives. Diferenciar access failures (timeout, retry) vs valid empty results (no matches). Anti-patterns: suprimir errors silenciosamente O terminar todo el workflow.',
+        items: [
+          { id: 'm5s3t1', text: 'Structured error context (failure type, query, partial results, alternatives)', type: 'theory' },
+          { id: 'm5s3t2', text: 'Access failures (timeout, retry) vs valid empty results (no matches)', type: 'theory' },
+          { id: 'm5s3t3', text: 'Generic errors ocultan contexto valioso del coordinator', type: 'theory' },
+          { id: 'm5s3t4', text: 'Anti-patterns: suprimir errors silenciosamente O terminar todo el workflow', type: 'theory' },
+          { id: 'm5s3t5', text: 'Retornar structured error context desde subagent', type: 'practice' },
+          { id: 'm5s3t6', text: 'Coordinator que procede con partial results y anota coverage gaps', type: 'practice' },
+          { id: 'm5s3t7', text: 'Pregunta de examen: Q8 (structured error context para intelligent recovery)', type: 'exam' },
+        ],
+      },
+      {
+        id: 'm5s4',
+        title: 'Context en large codebase exploration',
+        taskStatement: 'Task Statement 5.4',
+        keyInsight: 'Context degradation en sessions largas. Scratchpad files para persistir findings entre context boundaries. Subagent delegation para aislar verbose exploration. /compact para reducir context.',
+        items: [
+          { id: 'm5s4t1', text: 'Context degradation en sessions largas — respuestas inconsistentes', type: 'theory' },
+          { id: 'm5s4t2', text: 'Scratchpad files para persistir findings entre context boundaries', type: 'theory' },
+          { id: 'm5s4t3', text: 'Subagent delegation para aislar verbose exploration', type: 'theory' },
+          { id: 'm5s4t4', text: 'Structured state persistence para crash recovery (manifests)', type: 'theory' },
+          { id: 'm5s4t5', text: 'Spawning subagents para investigar preguntas especificas', type: 'practice' },
+          { id: 'm5s4t6', text: 'Mantener scratchpad con key findings', type: 'practice' },
+          { id: 'm5s4t7', text: 'Usar /compact para reducir context', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm5s5',
+        title: 'Human review workflows y confidence calibration',
+        taskStatement: 'Task Statement 5.5',
+        keyInsight: 'Aggregate accuracy (97%) puede ocultar poor performance por tipo. Stratified random sampling para medir error rates. Field-level confidence scores calibrados con validation sets.',
+        items: [
+          { id: 'm5s5t1', text: 'Aggregate accuracy (97%) puede ocultar poor performance por tipo', type: 'theory' },
+          { id: 'm5s5t2', text: 'Stratified random sampling para medir error rates', type: 'theory' },
+          { id: 'm5s5t3', text: 'Field-level confidence scores calibrados con validation sets', type: 'theory' },
+          { id: 'm5s5t4', text: 'Implementar modelo con field-level confidence', type: 'practice' },
+          { id: 'm5s5t5', text: 'Routing low-confidence → human review', type: 'practice' },
+        ],
+      },
+      {
+        id: 'm5s6',
+        title: 'Information provenance en multi-source synthesis',
+        taskStatement: 'Task Statement 5.6',
+        keyInsight: 'Source attribution se pierde en summarization sin claim-source mappings. Conflictos entre fuentes credibles → anotar con source attribution. Temporal data: requerir publication/collection dates.',
+        items: [
+          { id: 'm5s6t1', text: 'Source attribution se pierde en summarization sin claim-source mappings', type: 'theory' },
+          { id: 'm5s6t2', text: 'Conflictos entre fuentes credibles → anotar con source attribution', type: 'theory' },
+          { id: 'm5s6t3', text: 'Temporal data — requerir publication/collection dates', type: 'theory' },
+          { id: 'm5s6t4', text: 'Subagents outputean structured claim-source mappings', type: 'practice' },
+          { id: 'm5s6t5', text: 'Synthesis con secciones well-established vs contested', type: 'practice' },
+        ],
+      },
+    ],
+    quiz: [
+      {
+        id: 'q8',
+        question: 'En un sistema multi-agent, un subagent falla al consultar una base de datos. El coordinator recibe un error generico "Operation failed". Cual es el problema y la solucion?',
+        options: [
+          'A) El subagent debe retornar structured error context (failure type, query, partial results, alternatives) para que el coordinator tome decisions informadas',
+          'B) El coordinator debe reintentar automaticamente 3 veces',
+          'C) El subagent debe suprimir el error y retornar un resultado vacio',
+          'D) El coordinator debe terminar el workflow completo',
+        ],
+        correctIndex: 0,
+        explanation: 'Generic errors ocultan contexto valioso. El subagent debe retornar structured error context incluyendo: failure type (transient/permanent), la query que fallo, partial results si los hay, y alternativas sugeridas. Esto permite al coordinator hacer intelligent recovery.',
+        relatedSection: 'm5s3',
+      },
+      {
+        id: 'q9',
+        question: 'Un agente de research tiene acceso a multiples fuentes y genera un reporte consolidado. Los usuarios notan que claims erroneos son dificiles de rastrear a su fuente original. Cual es la mejor solucion?',
+        options: [
+          'A) Agregar un verify_fact tool scoped al agente de sintesis para mantener claim-source mappings',
+          'B) Usar solo una fuente para evitar conflictos',
+          'C) Agregar un disclaimer generico al reporte',
+          'D) Pedirle al usuario que verifique cada claim manualmente',
+        ],
+        correctIndex: 0,
+        explanation: 'Source attribution se pierde en summarization sin claim-source mappings explicitos. Un verify_fact tool mantiene la trazabilidad de cada claim a su fuente original, permitiendo verificacion y resolucion de conflictos.',
+        relatedSection: 'm5s6',
+      },
+    ],
+  },
+];

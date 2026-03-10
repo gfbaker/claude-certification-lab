@@ -10,25 +10,25 @@
 
 ### 1.1 — CLAUDE.md: jerarquia, scoping y organizacion modular
 **Task Statement 3.1**
-- [ ] Teoria: jerarquia user-level (~/.claude/CLAUDE.md), project-level (.claude/CLAUDE.md), directory-level
-- [ ] Teoria: user-level NO se comparte via version control
-- [ ] Teoria: @import syntax para modularizar
-- [ ] Teoria: .claude/rules/ como alternativa a CLAUDE.md monolitico
-- [ ] Practica: configurar el CLAUDE.md del proyecto (ya hecho!)
-- [ ] Practica: crear .claude/rules/ con archivos por tema
-- [ ] Practica: usar /memory para verificar que archivos se cargan
-- [ ] Pregunta de examen: Q6 (path-specific rules vs subdirectory CLAUDE.md)
+- [x] Teoria: jerarquia user-level (~/.claude/CLAUDE.md), project-level (.claude/CLAUDE.md), directory-level
+- [x] Teoria: user-level NO se comparte via version control
+- [x] Teoria: @import syntax para modularizar
+- [x] Teoria: .claude/rules/ como alternativa a CLAUDE.md monolitico
+- [x] Practica: configurar el CLAUDE.md del proyecto (ya hecho!)
+- [x] Practica: crear .claude/rules/ con archivos por tema
+- [x] Practica: usar /memory para verificar que archivos se cargan
+- [x] Pregunta de examen: Q6 (path-specific rules vs subdirectory CLAUDE.md)
 
 ### 1.2 — Custom slash commands y skills
 **Task Statement 3.2**
-- [ ] Teoria: .claude/commands/ (project-scoped, version control) vs ~/.claude/commands/ (personal)
-- [ ] Teoria: .claude/skills/ con SKILL.md — frontmatter: context: fork, allowed-tools, argument-hint
-- [ ] Teoria: context: fork para aislar output verbose del main conversation
-- [ ] Teoria: skills (on-demand) vs CLAUDE.md (always-loaded)
-- [ ] Practica: crear command /study-status en .claude/commands/
-- [ ] Practica: crear command /quiz para generar preguntas de practica
-- [ ] Practica: crear skill con context: fork y allowed-tools
-- [ ] Pregunta de examen: Q4 (donde crear un /review command)
+- [x] Teoria: .claude/commands/ (project-scoped, version control) vs ~/.claude/commands/ (personal)
+- [x] Teoria: .claude/skills/ con SKILL.md — frontmatter: context: fork, allowed-tools, argument-hint
+- [x] Teoria: context: fork para aislar output verbose del main conversation
+- [x] Teoria: skills (on-demand) vs CLAUDE.md (always-loaded)
+- [x] Practica: crear command /study-status en .claude/commands/
+- [x] Practica: crear command /quiz para generar preguntas de practica
+- [x] Practica: crear skill con context: fork y allowed-tools
+- [x] Pregunta de examen: Q4 (donde crear un /review command)
 
 ### 1.3 — Path-specific rules
 **Task Statement 3.3**
